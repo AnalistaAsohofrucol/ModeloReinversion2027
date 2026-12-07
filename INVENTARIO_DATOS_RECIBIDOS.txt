@@ -1,0 +1,31 @@
+INVENTARIO DE DATOS INCORPORADOS
+
+Archivo ZIP recibido: data-20261108T181002Z-1-001.zip
+Elementos bajo data/: 132 archivos
+
+Distribución:
+- data/ (raíz): 15 archivos
+- data/processed/: 12 archivos
+- data/results/ y subcarpetas: 100 archivos
+- data/backups/: 5 archivos
+
+Insumos de src/config.py encontrados en la raíz de data/:
+- Toneladas abastecidas por departamento de origen (2018–2026).csv
+- RECAUDO_DOMICILIO_2021_2026.xlsx
+- RECAUDO_ORIGEN_2021_2026.xlsx
+- Resumen_Inversion_2017_2026.xlsx
+- Control_modelo_2026.xlsx
+- Data_Parametros_2027.xlsx
+- Area_Produccion_2019-2027.xlsx
+- Proyeccion_recaudo_domicilio_2027.xlsx
+- Proyeccion_recaudo_domicilio_GS_B_2027.xlsx
+- Proyeccion_recaudo_domicilio_GS_C_2027.xlsx
+
+También están presentes Proyeccion CFH 2027.xlsx, anex-PMultidimensional-Departamental-2025.xlsx,
+2026-06-22_Resultados_vig2025_territorio.xlsx, Histórico_Inversión_Departamental_PNFH_2017_2026.xlsx
+y Costos por componente Fito 2027 NP2.xlsx.
+
+No se encontraron en la raíz de data/ los archivos 07_validacion_modelo.xlsx ni
+proyeccion_origen_frutas.csv, proyeccion_origen_hortalizas.csv y proyeccion_origen_total.csv.
+Según la configuración del repositorio, son archivos de salida/generados, no insumos fuente
+que deban estar en el ZIP de fuentes antes de ejecutar.
