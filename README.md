@@ -7,21 +7,35 @@
 Modelo de asignación territorial del valor neto de inversión 2027 del Fondo Nacional de Fomento
 Hortifrutícola (FNFH), administrado por ASOHOFRUCOL.
 
-**Estado vigente: Corrida 10 (4 de diciembre de 2026), base del informe oficial.**
+**Estado vigente: Corrida 13 (11 de diciembre de 2026), base del informe oficial.**
 
 | Concepto | Valor (COP) |
 |---|---:|
 | Meta de recaudo 2027 | 62.078.637.796 |
-| Valor neto disponible para inversión 2027 | 47.381.380.544 |
-| Meta mínima de inversión (50 %, Ley 118 de 1994, art. 8) | 23.649.399.413 |
-| Asignación adicional | 23.731.981.131 |
+| Reserva del Fondo (no se reinvierte) | 1.000.000.000 |
+| Valor neto disponible para inversión 2027 | 47.331.142.426 |
+| Meta mínima de inversión (50 %, Ley 118 de 1994, art. 8) | 23.624.324.133 |
+| Asignación adicional (Fomento) | 23.706.818.293 |
 | Proyectos de inversión formulados 2027 | 45.260.446.603 |
-| Pendiente por formular | 2.120.933.941 |
+| Valor disponible para invertir | 2.070.695.823 |
 
-- Los 27 departamentos del alcance cumplen la meta mínima de inversión.
+- Los 26 departamentos del alcance cumplen la meta mínima de inversión, y las 6 regiones la cumplen al 100 % con
+  los proyectos formulados.
+- Desde la Corrida 12 Guaviare sale del modelo: no tiene recaudo por domicilio ni inversión programada para 2027.
+  Su recaudo atribuido por SIPSA ($8,7 M) se reparte entre los demás departamentos de origen (paso GV): equivale a
+  calcular las participaciones SIPSA del recaudo con origen Bogotá sin Guaviare, por eso no aparece en las tablas.
+- 11-dic-2026 (tarde): ajustes de redacción del informe (definición única de la meta mínima de inversión, ley por
+  región, «valor neto disponible de inversión», pasos en lugar de códigos T). Las cifras no cambian.
+- Corrida 13: entra un noveno recaudador de grandes superficies, **CEA** (sede fiscal en Atlántico, solo mango).
+  Sus $293.947.653 salen de Atlántico y van a los departamentos de origen que reporta (paso CEA, hoja
+  `Proyeccion_Recaudo_GS_C13`); Urabá se suma a Antioquia y los $216.025 con origen Bogotá se reparten con el
+  SIPSA de frutas. El proyecto fitosanitario se reparte con los valores del 11-dic-2026 (mismo total). El total
+  del recaudo y el valor neto no cambian; Atlántico baja $15,7 M en su proyección y suben Cesar, Magdalena y Sucre.
+- Ningún departamento queda con valor disponible para invertir negativo. Ese valor ($2.070,7 M) está en
+  Cundinamarca ($1.243,0 M), Antioquia, Arauca, Valle, Atlántico, Risaralda, Caquetá, Meta y Santander.
 - La suma asignada es igual al valor neto disponible (diferencia menor a $1).
 - Escenario del índice de equidad: **C7**.
-- Parámetros de funcionamiento: `data/ParamFunc_5.xlsx`.
+- Parámetros de funcionamiento: `data/ParamFunc_6.xlsx` (incluye la reserva de $1.000 M).
 
 ---
 
@@ -61,19 +75,20 @@ El modelo no reparte el recaudo bruto sino el valor neto disponible para inversi
 
 ```
 (A) Meta de recaudo 2027                                        62.078.637.796
-(B) + Otros ingresos (intereses de mora, financieros, otros)     1.882.264.980
-(C) + Superávit                                                  5.402.271.902
+(B) + Otros ingresos (intereses de mora, financieros, otros)     1.882.286.757
+(C) + Superávit                                                  5.994.392.107
 (D) − Gastos de inversión UT y SyC                               5.169.311.789
-(E) − Gastos de funcionamiento y cuota de administración        16.812.482.345
-      E1 Gastos de funcionamiento                  5.217.398.169
+(E) − Gastos de funcionamiento y cuota de administración        16.454.862.445
+      E1 Gastos de funcionamiento                  4.859.778.269
       E2 Cuota de administración (10 %)            6.207.863.780
       E3 Gastos de funcionamiento del recaudo      5.387.220.396
+(F) − Reserva del Fondo (no se reinvierte)                       1.000.000.000
 ─────────────────────────────────────────────────────────────────────────────
-    Valor neto de inversión 2027 (A + B + C − D − E)            47.381.380.544
+    Valor neto de inversión 2027 (A + B + C − D − E − F)        47.331.142.426
 ```
 
-Fuente: `data/ParamFunc_5.xlsx`, hoja `Param_Func`. `src/config.py` la lee al iniciar y valida los totales con
-una tolerancia de $1.
+Fuente: `data/ParamFunc_6.xlsx`, hoja `Param_Func`. `src/config.py` la lee al iniciar y valida los totales con
+una tolerancia de $1. La reserva (fila F) se lee aparte (`RESERVA_2027`): queda por fuera de la distribución.
 
 ---
 
@@ -97,20 +112,20 @@ una tolerancia de $1.
 Meta mínima_d = 0,5 × Recaudo 2027 corregido_d / Recaudo 2027 total × Valor neto disponible
 ```
 
-La meta mínima suma $41,3 millones menos que la mitad del valor neto. La razón es que San Andrés tiene recaudo
+La meta mínima suma $41,2 millones menos que la mitad del valor neto. La razón es que San Andrés tiene recaudo
 ($108,2 millones) pero no hace parte del alcance del modelo, y esa parte pasa a la asignación adicional.
 
 ### 3. Cascada de distribución (T5)
 
 | Etapa | Monto | Detalle |
 |---|---:|---|
-| Proyecto fitosanitario | 8.248.079.101 | Criterios técnicos propios (riesgo sanitario) |
+| Proyecto fitosanitario | 8.248.079.101 | Criterios técnicos propios (riesgo sanitario); reparto por departamento de `data/Fitosanitario_2027_C13.xlsx` |
 | Proyectos específicos | 3.303.135.666 | Criterios técnicos propios (propuestas de los productores) |
-| Plan Nacional (PNFH) | 35.830.165.777 | Única bolsa flexible |
-| — cobertura de meta mínima | 13.697.205.970 | 17 departamentos necesitaron cobertura |
-| — reparto por equidad | 22.132.959.807 | Promedio de los modelos Ridge y Random Forest |
+| Plan Nacional (PNFH) | 35.779.927.659 | Única bolsa flexible |
+| — cobertura de meta mínima | 13.588.257.459 | 18 departamentos necesitaron cobertura |
+| — reparto por equidad | 22.191.670.200 | Promedio de los modelos Ridge y Random Forest |
 | Otros / alianzas | 0 | En desuso |
-| **Total** | **47.381.380.544** | |
+| **Total** | **47.331.142.426** | |
 
 - La proyección de inversión (meta mínima + asignación adicional) es el valor final de cada departamento y la
   referencia para ejecutar los recursos. El proyecto fitosanitario y los proyectos específicos se atienden dentro
@@ -129,12 +144,23 @@ La meta mínima suma $41,3 millones menos que la mitad del valor neto. La razón
 - Los pesos no se fijaron de antemano: se probaron ocho escenarios. El C7 tuvo la mejor correlación con la
   inversión histórica y con el histórico promedio, y una de las distribuciones más equilibradas (menor Gini).
 - El índice es una de las 19 variables de los modelos.
+- La proyección no es proporcional al recaudo: por encima de la meta mínima manda el índice y los modelos, y la
+  corrección de grandes superficies lleva recaudo de las sedes al origen. Por eso unos departamentos ganan
+  participación frente a su valor neto disponible y otros la pierden.
 
 ### 5. Frutas y hortalizas
 
 La posible inversión por línea se orienta con la participación de frutas y de hortalizas en el recaudo en origen
-de cada departamento. En el total nacional da 78,4 % para frutas ($37.150 millones) y 21,6 % para hortalizas
-($10.231 millones). Es una referencia para formular proyectos, no un monto obligatorio por línea.
+de cada departamento. En el total nacional da 78,5 % para frutas ($37.178 millones) y 21,5 % para hortalizas
+($10.153 millones). Es una referencia para formular proyectos, no un monto obligatorio por línea.
+
+El peso de frutas y hortalizas por producción (Tabla 13 del informe) se calcula con la producción EVA proyectada
+a 2027; el peso por SIPSA se muestra solo como referencia.
+
+**EVA:** la última publicada es 2025. El modelo proyecta la serie 2019-2025 a 2027 con Holt-Winters, que
+amortigua saltos de un año (30 de 32 departamentos tuvieron algún cambio anual mayor al 20 % en hortalizas). En
+campo se han encontrado diferencias con lo reportado; por eso la producción se combina con SIPSA (2026, corte a
+septiembre), recaudo en origen y cobertura.
 
 ---
 
@@ -142,28 +168,29 @@ de cada departamento. En el total nacional da 78,4 % para frutas ($37.150 millon
 
 Los dos modelos estiman la **participación (share)** de cada departamento, no montos en pesos. La referencia es
 la participación histórica en la inversión del FNFH 2017-2026, según los modelos de inversión aprobados por el
-MADR. Se validan dejando un departamento por fuera (LOOCV, 27 pliegues). Los dos usan las mismas 19 variables:
+MADR. Se validan dejando un departamento por fuera (LOOCV, 26 pliegues). Los dos usan las mismas 19 variables:
 16 con logaritmo y 3 recortadas (winsorización).
 
 | | Ridge | Random Forest |
 |---|---|---|
 | Parámetros | α = 1,0; escalado por pliegue | 500 árboles; profundidad máx. 5; mín. 5 por hoja; semilla 42 |
-| R² frente al histórico | 0,882 | 0,830 |
-| Spearman | 0,944 | 0,952 |
-| MAE (puntos porcentuales) | 0,71 | 0,78 |
+| R² frente al histórico | 0,899 | 0,814 |
+| Spearman | 0,945 | 0,922 |
+| MAE (puntos porcentuales) | 0,64 | 0,82 |
 
-- **Consistencia Ridge ↔ RF:** Pearson 0,908 y Spearman 0,953.
-- **Promedio de los dos modelos frente a la inversión histórica:** correlación 0,904 (Spearman 0,946). El índice
-  de la regla anterior da 0,815. El error medio del promedio es 0,85 p. p. y el del índice anterior 1,60 p. p.
+- **Consistencia Ridge ↔ RF:** Pearson 0,899 y Spearman 0,931.
+- **Promedio de los dos modelos frente a la inversión histórica:** correlación 0,904 (Spearman 0,937). El índice
+  de la regla anterior da 0,813. El error medio del promedio es 0,86 p. p. y el del índice anterior 1,64 p. p.
 - **Variables que más pesan:** productores atendidos, tanto el promedio 2017-2026 como la última vigencia.
-  - En Random Forest, su importancia por permutación es 0,560 y 0,129.
-  - En Ridge, sus coeficientes estandarizados son 0,566 (última vigencia) y 0,465 (promedio).
+  - En Random Forest, su importancia por permutación es 0,484 y 0,121.
+  - En Ridge, sus coeficientes estandarizados son 0,500 (última vigencia) y 0,474 (promedio).
 
 ---
 
 ## Proyectos formulados y Plan Nacional
 
-Paso E8 (`scripts/generar_tabla_proyectos_formulados.py`), con entrada `data/Proyectos_formulados_2027.xlsx`.
+Paso E8 (`scripts/generar_tabla_proyectos_formulados.py`), con entrada `data/Proyectos_formulados_2027_C11.xlsx`
+(copia del original con la distribución del Plan Nacional ajustada; el original queda intacto).
 
 | Proyecto | Valor 2027 |
 |---|---:|
@@ -177,13 +204,22 @@ Paso E8 (`scripts/generar_tabla_proyectos_formulados.py`), con entrada `data/Pro
 | Arándanos | 28.636.000 |
 | **Total formulado** | **45.260.446.603** |
 
-- **Plan Nacional:** el modelo le asigna $35.830,2 millones y el Plan ejecuta $33.438,9 millones con su propia
+- **Plan Nacional:** el modelo le asigna $35.779,9 millones y el Plan ejecuta $33.438,9 millones con su propia
   distribución territorial (hoja `Plan_Nacional_pct`), construida a partir de su presencia en los territorios y de
   su base de productores atendidos, que replica el patrón histórico de inversión. Urabá se suma a Antioquia. Los
-  departamentos donde el Plan no tiene presencia (Atlántico, Arauca, Caquetá y Guaviare) quedan en cero y su
+  departamentos donde el Plan no tiene presencia (Atlántico, Arauca y Caquetá) quedan en cero y su
   asignación se ejecuta con otros proyectos.
-- **Por formular:** es el saldo que queda en cada departamento una vez atendidos todos los proyectos. En total
-  suma $2.120.933.941.
+- **Ajuste del Plan (paso PN, regla de la Corrida 12):** a partir de la distribución original, los 17
+  departamentos donde lo formulado supera la proyección ceden exactamente ese exceso ($6.633,1 millones).
+  Cundinamarca recibe $3.697,3 millones y queda con $1.243,0 millones disponibles para invertir; el resto ($2.935,9 millones)
+  va a Antioquia, Valle, Risaralda, Santander y Meta en proporción a su pendiente. Urabá conserva su porcentaje.
+  El total del Plan no cambia. Detalle en la hoja `Suavizado` del archivo `_C11` (porcentajes con 12 decimales).
+  En la Corrida 11 solo cedían parte del exceso, hasta que Cundinamarca formulara su meta mínima.
+- **Valor disponible para invertir** (antes «por formular»): proyección menos total formulado en cada departamento
+  (resta directa). Ningún departamento queda en negativo. En total suma $2.070.695.823: Cundinamarca $1.243,0 M,
+  Antioquia $268,8 M, Arauca $136,3 M, Valle $111,7 M, Atlántico $104,5 M, Risaralda $98,2 M, Caquetá $89,5 M,
+  Meta $12,5 M y Santander $6,2 M.
+  En el informe la columna no va en las tablas por departamento; el detalle está en la nota de la Tabla 23.
 - El histórico de inversión es una referencia para el modelo y no un mandato: el modelo se recalibra en cada
   vigencia con la inversión ejecutada.
 - La hoja `Referencia interna` del archivo E8 es de uso interno.
@@ -197,8 +233,8 @@ En Windows y PowerShell, desde la carpeta del proyecto:
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
 
-python scripts\paso.py iniciar 11      # abre corridas\Corrida_11.xlsx
-python scripts\paso.py todos           # corre los 26 pasos en orden
+python scripts\paso.py iniciar 14      # abre corridas\Corrida_14.xlsx
+python scripts\paso.py todos           # corre los 29 pasos en orden
 python scripts\paso.py lista           # estado de cada paso
 python scripts\paso.py E8              # corre un solo paso
 ```
@@ -208,16 +244,18 @@ python scripts\paso.py E8              # corre un solo paso
 - **VS Code:** con F5 se puede elegir entre «Modelo: iniciar corrida nueva», «Modelo: ejecutar un paso» y
   «Modelo: generar informe Word».
 
-### Los 26 pasos
+### Los 29 pasos
 
 | Grupo | Pasos | Qué hacen |
 |---|---|---|
+| Exclusión | GV | Saca a Guaviare y reparte su recaudo SIPSA entre los demás departamentos de origen (hoja `Proyeccion_Recaudo_GS_C12`) |
+| Nuevo recaudador | CEA | Suma a CEA (sede Atlántico, mango): retira su recaudo de Atlántico y lo lleva al origen (hoja `Proyeccion_Recaudo_GS_C13`) |
 | Grandes superficies | GS1–GS4 | Verifican que la corrección del recaudo siga vigente, sin volver a aplicarla |
-| Domicilio | DOM | Genera el recaudo domicilio oficial (hoja GS_C) |
+| Domicilio | DOM | Genera el recaudo domicilio oficial (hoja GS_C13) |
 | Preparación | P0–P2 | Proyección del recaudo en origen 2027, dataset base y escenarios del índice |
 | Modelo | T1–T6 | Dataset de share, Ridge, Random Forest, contraste, cascada y entregable |
 | Control | Q1 | Contraste contra la inversión histórica |
-| Reportes | E0–E8 | Evidencia, comparativos, tabla de inversión departamental (E7) y proyectos formulados (E8) |
+| Reportes | E0–E8 y PN | Evidencia, comparativos, tabla de inversión departamental (E7), ajuste del Plan Nacional sin negativos (PN) y proyectos formulados (E8) |
 | Validación | Q2–Q3 | Verificación de resultados y 17 pruebas automáticas |
 
 - Cada corrida queda registrada en `corridas/Corrida_N.xlsx`, con una hoja por paso y comparación con la corrida
@@ -227,7 +265,7 @@ python scripts\paso.py E8              # corre un solo paso
 ### Documentos de presentación (después de la corrida)
 
 ```powershell
-python scripts\generar_informe_word.py --informe-anterior <docx anterior> --imagen-ley <imagen art. 8>
+python scripts\generar_informe_word.py      # insumos fijos en docs\historicos\insumos_word
 python scripts\generar_tablas_presentacion.py
 python scripts\generar_banco_preguntas.py
 ```
@@ -235,8 +273,8 @@ python scripts\generar_banco_preguntas.py
 | Script | Archivos que produce en `entregables/` |
 |---|---|
 | `generar_informe_word.py` | `Informe_Modelo_Reinversion_FNFH_2027.docx` y `Tablas_informe_Modelo_Reinversion_FNFH_2027.xlsx` (todas las tablas del Word) |
-| `generar_tablas_presentacion.py` | `Tablas_presentacion_Canva.xlsx` |
-| `generar_banco_preguntas.py` | `Banco_preguntas_modelo_reinversion_2027.xlsx` (78 preguntas) |
+| `generar_tablas_presentacion.py` | `Tablas_presentacion_Canva.xlsx` (hojas para pegar en Canva, incluida la D44A de totales) y `Tablas_presentacion_Canva.pptx` |
+| `generar_banco_preguntas.py` | `Banco_preguntas_modelo_reinversion_2027.xlsx` (88 preguntas) |
 
 ---
 
@@ -248,15 +286,17 @@ Todos están en `data/` y quedan fuera de git.
 |---|---|---|
 | Recaudo domicilio (`RECAUDO_DOMICILIO_2021_2026.xlsx`) | 2021-2026 | Variable de los modelos y fuga neta |
 | Recaudo origen (`RECAUDO_ORIGEN_2021_2026.xlsx`), por frutas y hortalizas | 2021-2026 | Proyección del recaudo en origen 2027 (MCO), variable de los modelos y orientación por línea |
-| Proyección de recaudo 2027 (`Data_Parametros_2027.xlsx`, hoja `Proyeccion_Recaudo_GS_C`) | 2027 | Base de la meta mínima |
+| Proyección de recaudo 2027 (`Data_Parametros_2027.xlsx`, hoja `Proyeccion_Recaudo_GS_C13`: el paso GV arma la GS_C12 desde `GS_C` sin Guaviare y el paso CEA le suma a CEA) | 2027 | Base de la meta mínima |
+| Recaudo de CEA por departamento de origen (`Recaudo_GS_CEA_2027.xlsx`) | 2027 | Corrección de grandes superficies del noveno recaudador (paso CEA) |
 | Proyección CFH 2027 (grandes superficies) | 2027 | Corrección del recaudo de grandes superficies |
-| Parámetros de funcionamiento (`ParamFunc_5.xlsx`) | 2027 | Valor neto disponible |
+| Parámetros de funcionamiento (`ParamFunc_6.xlsx`) | 2027 | Valor neto disponible y reserva (F) |
+| Reparto del fitosanitario (`Fitosanitario_2027_C13.xlsx`) | 2027 | Fitosanitario por departamento (valores 11-dic-2026, mismo total de $8.248.079.101) |
 | EVA (`Area_Produccion_2019-2027.xlsx`), por frutas y hortalizas | 2019-2025, proyectada a 2027 | Seis variables de los modelos y componente de producción del índice |
-| SIPSA (`Toneladas abastecidas ... (2018–2026).csv`), por frutas y hortalizas | 2018-2026 | Tres variables de los modelos (año 2026) y reparto del origen Bogotá (2024-2025) |
+| SIPSA (`Toneladas abastecidas ... (2018–2026).csv`), por frutas y hortalizas | 2018-2026 (2026 con corte a septiembre) | Tres variables de los modelos (año 2026) y reparto del origen Bogotá (2024-2025) |
 | Productores atendidos y histórico de inversión (`Resumen_Inversion_2017_2026.xlsx`) | 2017-2026 | Referencia de los modelos y variables de cobertura |
 | IPM departamental (DANE) | 2025 | Componente social del índice |
 | Desempeño institucional | 2025 | Componente institucional del índice |
-| Proyectos formulados (`Proyectos_formulados_2027.xlsx`) | 2027 | Tabla de proyectos y Plan Nacional por departamento |
+| Proyectos formulados (`Proyectos_formulados_2027_C11.xlsx`) | 2027 | Tabla de proyectos y Plan Nacional por departamento (porcentajes ajustados en el paso PN) |
 | Respuesta del DANE a PQRS sobre regiones (radicado 202610035454) | 2026 | Soporte de la clasificación regional |
 
 **Regiones:** en Colombia no existe una norma que delimite las regiones, y cada entidad usa la suya (respuesta
@@ -269,8 +309,11 @@ abastecimiento SIPSA, y tiene un régimen fiscal especial.
   (EVA 2025).
 - La mayoría de sus productos gravados se producen en el interior del país y los reciben comercializadores de la
   industria hotelera y de turismo: su recaudo refleja sobre todo el consumo.
-- Si presenta una solicitud, se evaluará su condición y podrá atenderse con parte de los recursos pendientes por
-  formular.
+- Si presenta una solicitud, se evaluará su condición y podrá atenderse con parte del valor disponible para invertir.
+
+**Chocó:** su recaudo domicilio es prácticamente cero, pero el recaudo en origen identifica $484,2 millones con
+procedencia del Chocó en 2027. Con esa variable y las demás (producción, SIPSA, pobreza) el modelo le asigna
+$234,6 millones; no depende solo del recaudo registrado en Urabá o Apartadó.
 
 ---
 
@@ -299,7 +342,7 @@ Modelo de reinversión/
 ├── corridas/              Corrida_N.xlsx (tablero por corrida)
 ├── entregables/           Informe Word, tablas, banco de preguntas
 ├── src/
-│   ├── config.py          Parámetros oficiales y rutas (valor neto, meta mínima, 27 departamentos)
+│   ├── config.py          Parámetros oficiales y rutas (valor neto, meta mínima, 26 departamentos; EXCLUDED_SIN_RECAUDO)
 │   ├── data_loader.py     Carga de fuentes
 │   ├── wrangling.py       Variables, índice de equidad y consolidaciones
 │   ├── parametros_2027.py Recaudo 2027, fitosanitario y proyectos (validación ±$1)
@@ -309,7 +352,8 @@ Modelo de reinversión/
 │   ├── preparar_dataset_share.py, modelo_ridge_share.py, modelo_rf_share.py,
 │   │   contraste_share_vs_indice.py, aplicar_restricciones.py, generar_entregable_final.py   (T1–T6)
 │   ├── generar_domicilio_oficial.py (DOM), proyectar_origen_2027.py (P0)
-│   ├── generar_tabla_inversion_departamental.py (E7), generar_tabla_proyectos_formulados.py (E8)
+│   ├── generar_tabla_inversion_departamental.py (E7), suavizar_plan_nacional.py (PN), excluir_recaudo_sin_alcance.py (GV),
+│   │   generar_tabla_proyectos_formulados.py (E8)
 │   └── generar_informe_word.py, generar_tablas_presentacion.py, generar_banco_preguntas.py
 ├── tests/                 17 pruebas (invariantes legales y de datos)
 ├── docs/                  Documentación técnica e históricos
@@ -328,6 +372,9 @@ Modelo de reinversión/
 | 8 | 30-nov-2026 | 47.381.380.544 | ParamFunc_5; Plan Nacional por su propia distribución porcentual; nuevos proyectos |
 | 9 | 4-dic-2026 | 47.381.380.544 | Ajustes de presentación (tablas ordenadas, posible inversión por línea) |
 | 10 | 4-dic-2026 | 47.381.380.544 | Versión oficial; «Por formular» como saldo neto ($2.120,9 M) |
+| 11 | 10-dic-2026 | 47.331.142.426 | ParamFunc_6 con reserva de $1.000 M; fitosanitario con nuevos porcentajes; Plan Nacional suavizado a favor de Cundinamarca; «Por formular» como resta directa ($2.070,7 M) |
+| 12 | 11-dic-2026 | 47.331.142.426 | Sin Guaviare (26 departamentos; su recaudo SIPSA se reparte); Plan Nacional sin pendientes negativos (Cundinamarca $1.243,0 M por formular); informe con todas las tablas citadas, párrafos normativos y de formulación, «meta mínima de inversión» |
+| 13 | 11-dic-2026 | 47.331.142.426 | Nuevo recaudador CEA (Atlántico, mango) llevado al origen (paso CEA); fitosanitario con los valores del 11-dic-2026; «valor disponible para invertir» y «asignación adicional (Fomento)» en el informe y las tablas |
 
 **Antecedentes:**
 - Antes de noviembre de 2026, el valor de referencia fue $44.084 millones y luego $45.236 millones (octubre).
@@ -341,7 +388,7 @@ Modelo de reinversión/
 
 ## Requisitos y pruebas
 
-- La Corrida 10 se ejecutó con Python 3.15, pandas 3.1, scikit-learn 1.9.1, openpyxl, python-docx y matplotlib.
+- Las Corridas 10 y 11 se ejecutaron con Python 3.15, pandas 3.1, scikit-learn 1.9.1, openpyxl, python-docx y matplotlib.
 - Con scikit-learn 1.9.1, el Random Forest da resultados levemente distintos a los de versiones anteriores.
 - Los límites de versión de `requirements.txt` y `pyproject.toml` corresponden a una etapa anterior y deben
   actualizarse antes de instalar en un entorno nuevo.
